@@ -1,4 +1,4 @@
-"""Draws a decade as white lettering on a transparent canvas, for Nuvio to lay over its glass tile."""
+"""Draws a year or decade as white lettering on a transparent canvas, for Nuvio to lay over its glass tile."""
 
 from __future__ import annotations
 
@@ -7,17 +7,17 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
-# The shape of a landscape tile, since Android TV and mobile crop the image to fill it.
-CANVAS_SIZE = (1280, 720)
+# Square like the tile, since Android TV and mobile crop the image to fill it.
+CANVAS_SIZE = (1000, 1000)
 LETTERING_WIDTH = 0.88
 TRACKING = -0.02
-# Every decade is set at the size that fits this one, so that the lettering matches across the row.
+# Every label is set at the size that fits this one, so that the lettering matches across the row.
 WIDEST_LABEL = "2000s"
 OVERSAMPLING = 2
 
 
 def _lettering(label: str, size: int) -> Image.Image:
-    """The century in a light weight and the decade in a heavy one."""
+    """The century in a light weight and the rest in a heavy one."""
     light = ImageFont.truetype(str(FONTS / "Outfit-Light.ttf"), size)
     heavy = ImageFont.truetype(str(FONTS / "Outfit-ExtraBold.ttf"), size)
     mask = Image.new("L", (size * 4, size * 2))

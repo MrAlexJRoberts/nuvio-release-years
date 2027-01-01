@@ -33,19 +33,29 @@ class BuildTest(unittest.TestCase):
             cli.build(self.root, year)
         return json.loads((self.root / "nuvio-collections.json").read_text(encoding="utf-8"))[0], output.getvalue()
 
-    def test_new_decade_draws_only_its_own_image(self):
-        self.build(2029)
+    def titles(self, year):
+        collection, output = self.build(year)
+        return [folder["title"] for folder in collection["folders"]], output
+
+    def test_new_year_draws_only_its_own_image(self):
+        self.build(2027)
         before = {path: path.stat().st_mtime_ns for path in self.root.glob("images/*")}
-        collection, output = self.build(2030)
-        self.assertEqual([folder["title"] for folder in collection["folders"]], ["2030s", "2020s", "2010s"])
+        folders, output = self.titles(2028)
+        self.assertEqual(folders[:2], ["2028", "2027"])
         self.assertIn("Images drawn: 1", output)
         self.assertEqual({path: path.stat().st_mtime_ns for path in before}, before)
-        self.assertTrue((self.root / "images" / "2030s.png").is_file())
+        self.assertTrue((self.root / "images" / "2028.png").is_file())
 
-    def test_later_years_in_a_decade_change_nothing(self):
+    def test_new_decade(self):
+        self.build(2029)
+        folders, output = self.titles(2030)
+        self.assertEqual(folders, ["2030", "2020s", "2010s"])
+        self.assertIn("Images drawn: 2", output)
+
+    def test_second_run_changes_nothing(self):
         self.build(2027)
         content = (self.root / "nuvio-collections.json").read_bytes()
-        _, output = self.build(2029)
+        _, output = self.build(2027)
         self.assertIn("Images drawn: 0", output)
         self.assertEqual((self.root / "nuvio-collections.json").read_bytes(), content)
 
@@ -54,20 +64,34 @@ class BuildTest(unittest.TestCase):
         collection, _ = self.build(2027)
         self.assertEqual(
             collection["folders"][0]["coverImageUrl"],
-            "https://raw.githubusercontent.com/someone/fork/main/images/2020s.png",
+            "https://raw.githubusercontent.com/someone/fork/main/images/2027.png",
         )
 
-    def test_new_decade_is_added_when_tmdb_fails(self):
+    def test_found_backdrops_end_up_in_the_collection(self):
         os.environ["TMDB_API_KEY"] = "key"
-        stored = {"2020s": {"film": "Film", "url": "https://image.example/a.jpg"}}
-        (self.root / "backdrops.json").write_text(json.dumps(stored), encoding="utf-8")
-        with mock.patch.object(
-            cli, "add_missing_backdrops", side_effect=WebError("api.themoviedb.org returned HTTP 401")
+        entry = {"film": "Film", "url": "https://image.example/a.jpg"}
+        with (
+            mock.patch.object(cli.Tmdb, "find_backdrop", return_value=entry),
+            contextlib.redirect_stdout(io.StringIO()) as output,
         ):
-            collection, output = self.build(2030)
-        self.assertIn("::warning::", output)
-        self.assertNotIn("heroBackdropUrl", collection["folders"][0])
-        self.assertEqual(collection["folders"][1]["heroBackdropUrl"], "https://image.example/a.jpg")
+            cli.find_backdrops(self.root, 2027)
+        self.assertIn("2027: Film (new)", output.getvalue())
+        collection, _ = self.build(2027)
+        self.assertEqual({folder["heroBackdropUrl"] for folder in collection["folders"]}, {entry["url"]})
+
+    def test_backdrops_are_left_alone_without_a_key_or_when_tmdb_fails(self):
+        stored = json.dumps({"2010s": {"film": "Film", "url": "https://image.example/a.jpg"}})
+        (self.root / "backdrops.json").write_text(stored, encoding="utf-8")
+        with (
+            mock.patch.object(cli, "ROOT", self.root),
+            mock.patch.object(cli.Tmdb, "find_backdrop", side_effect=WebError("TMDB returned HTTP 401")),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(cli.main(["backdrops"]), 0)
+            os.environ["TMDB_API_KEY"] = "key"
+            self.assertEqual(cli.main(["backdrops"]), 1)
+        self.assertEqual((self.root / "backdrops.json").read_text(encoding="utf-8"), stored)
 
     def test_sync_without_credentials_does_nothing(self):
         with mock.patch.object(cli, "NuvioAccount") as account, contextlib.redirect_stdout(io.StringIO()):

@@ -2,7 +2,7 @@ import unittest
 
 from release_years.artwork import CANVAS_SIZE, render_wordmark
 
-LABELS = [f"{decade}s" for decade in range(1960, 2100, 10)]
+LABELS = [f"{decade}s" for decade in range(1960, 2100, 10)] + [str(year) for year in range(2020, 2040)]
 
 
 class WordmarkTest(unittest.TestCase):

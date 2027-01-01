@@ -58,22 +58,27 @@ class UpdateAccountTest(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
 
-    def test_adds_the_new_decade_and_keeps_other_collections(self):
+    def test_adds_the_new_year_and_keeps_other_collections(self):
         with FakeNuvio([OTHER, build(2027)]) as server:
-            self.assertIn("updated", update_account(server.account(), 1, build(2030)))
-            self.assertEqual(server.stored, [OTHER, build(2030)])
+            self.assertIn("updated", update_account(server.account(), 1, build(2028)))
+            self.assertEqual(server.stored, [OTHER, build(2028)])
             self.assertEqual([body["p_profile_id"] for body in server.pushes], [1])
 
-    def test_replaces_the_old_year_folders(self):
-        old = {**build(2027), "folders": [{"id": f"release-year-{year}", "title": str(year)} for year in (2027, 2026)]}
-        with FakeNuvio([OTHER, old]) as server:
+    def test_gathers_the_years_of_a_finished_decade(self):
+        with FakeNuvio([OTHER, build(2029)]) as server:
+            update_account(server.account(), 1, build(2030))
+            self.assertEqual(server.stored, [OTHER, build(2030)])
+
+    def test_replaces_the_whole_current_decade_from_an_earlier_version(self):
+        earlier = {**build(2027), "folders": [{"id": "release-decade-2020", "title": "2020s"}]}
+        with FakeNuvio([earlier]) as server:
             update_account(server.account(), 1, build(2027))
-            self.assertEqual(server.stored, [OTHER, build(2027)])
+            self.assertEqual(server.stored, [build(2027)])
 
     def test_reads_collections_stored_as_text(self):
         with FakeNuvio([OTHER, build(2027)], as_text=True) as server:
-            update_account(server.account(), 3, build(2030))
-            self.assertEqual(server.stored, [OTHER, build(2030)])
+            update_account(server.account(), 3, build(2028))
+            self.assertEqual(server.stored, [OTHER, build(2028)])
 
     def test_does_not_push_when_there_is_nothing_to_do(self):
         cases = {
@@ -89,30 +94,30 @@ class UpdateAccountTest(unittest.TestCase):
 
     def test_dry_run_does_not_push(self):
         with FakeNuvio([build(2027)]) as server:
-            self.assertIn("would be updated", update_account(server.account(), 1, build(2030), dry_run=True))
+            self.assertIn("would be updated", update_account(server.account(), 1, build(2028), dry_run=True))
             self.assertEqual(server.pushes, [])
 
     def test_refuses_an_unknown_profile(self):
         with FakeNuvio([build(2027)]) as server:
             with self.assertRaisesRegex(NuvioError, "no profile 2"):
-                update_account(server.account(), 2, build(2030))
+                update_account(server.account(), 2, build(2028))
             self.assertEqual(server.pushes, [])
 
     def test_refuses_an_unknown_format(self):
         for stored in ({"collections": []}, ["text"]):
             with self.subTest(stored), FakeNuvio(stored) as server:
                 with self.assertRaises(NuvioError):
-                    update_account(server.account(), 1, build(2030))
+                    update_account(server.account(), 1, build(2028))
                 self.assertEqual(server.pushes, [])
 
     def test_reports_a_push_that_did_not_stick(self):
         with FakeNuvio([build(2027)], ignore_push=True) as server, self.assertRaisesRegex(NuvioError, "does not match"):
-            update_account(server.account(), 1, build(2030))
+            update_account(server.account(), 1, build(2028))
 
     def test_reports_a_failed_push_after_retrying(self):
         with FakeNuvio([build(2027)], push_status=503) as server:
             with self.assertRaisesRegex(WebError, "HTTP 503"):
-                update_account(server.account(), 1, build(2030))
+                update_account(server.account(), 1, build(2028))
             self.assertEqual(len(server.pushes), 3)
 
     def test_wrong_password_is_not_retried_or_shown(self):
@@ -124,7 +129,7 @@ class UpdateAccountTest(unittest.TestCase):
 
     def test_never_signs_out(self):
         with FakeNuvio([build(2027)]) as server:
-            update_account(server.account(), 1, build(2030))
+            update_account(server.account(), 1, build(2028))
             self.assertFalse([path for _, path, _ in server.requests if "logout" in path])
 
 

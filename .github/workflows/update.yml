@@ -2,8 +2,8 @@ name: Update collection
 
 on:
   schedule:
-    # A new decade is only due on 1 January 2030, but GitHub disables schedules in public repositories after 60 days
-    # without activity. Running monthly lets the last step enable the workflow again before that.
+    # 1 January adds the new year. The other months look for better backdrops for recent years, and keep GitHub from
+    # disabling the schedule, which it does in public repositories after 60 days without activity (see the last step).
     - cron: "17 0 1 * *"
   push:
     branches: [main]
@@ -29,15 +29,19 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
 
-      - name: Build
+      # A failure here is reported but does not hold back a new year.
+      - name: Find film backdrops
+        continue-on-error: true
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python -m release_years backdrops
+
+      - name: Build
         run: python -m release_years build
 
       - name: Commit
         run: |
-          git add images nuvio-collections.json
-          if [ -f backdrops.json ]; then git add backdrops.json; fi
+          git add images backdrops.json nuvio-collections.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from release_years.collection import build_collection, decades, merge, vote_floor
+from release_years.collection import Period, build_collection, merge, periods, vote_floor
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -43,45 +43,49 @@ def import_error(collections):
     return None
 
 
-class DecadesTest(unittest.TestCase):
-    def test_runs_to_the_current_decade(self):
-        self.assertEqual(decades(1960, 2029), [1960, 1970, 1980, 1990, 2000, 2010, 2020])
-        self.assertEqual(decades(1960, 2030)[-1], 2030)
+def titles(collection):
+    return [folder["title"] for folder in collection["folders"]]
 
-    def test_nothing_changes_until_the_decade_does(self):
-        self.assertEqual(build(2020), build(2029))
 
-    def test_new_decade_only_adds_a_folder(self):
-        before, after = build(2029)["folders"], build(2030)["folders"]
-        self.assertEqual(after[0]["title"], "2030s")
-        self.assertEqual(after[1:], before)
+class PeriodsTest(unittest.TestCase):
+    def test_current_decade_is_split_into_years(self):
+        self.assertEqual(
+            [period.label for period in periods(1990, 2027)],
+            ["1990s", "2000s", "2010s", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027"],
+        )
+
+    def test_new_year_only_adds_a_folder(self):
+        for year in (2027, 2028):
+            self.assertEqual(titles(build(year + 1)), [str(year + 1), *titles(build(year))])
+
+    def test_finished_decade_is_gathered_into_one_folder(self):
+        self.assertEqual(titles(build(2029))[:4], ["2029", "2028", "2027", "2026"])
+        self.assertEqual(titles(build(2030))[:3], ["2030", "2020s", "2010s"])
+        self.assertEqual(titles(build(2031))[:3], ["2031", "2030", "2020s"])
+
+    def test_every_day_falls_in_exactly_one_folder(self):
+        for current_year in (2027, 2029, 2030, 2040):
+            ranges = [period.dates for period in periods(1960, current_year)]
+            for year in range(1960, current_year + 1):
+                for day in (f"{year}-01-01", f"{year}-12-31"):
+                    self.assertEqual(sum(start <= day <= end for start, end in ranges), 1, (current_year, day))
 
     def test_order(self):
-        self.assertEqual(build()["folders"][0]["title"], "2020s")
-        self.assertEqual(build(newest_first=False)["folders"][0]["title"], "1960s")
+        self.assertEqual(titles(build(newest_first=False)), titles(build())[::-1])
 
 
 class FolderTest(unittest.TestCase):
     def test_passes_the_import_checks(self):
-        self.assertIsNone(import_error([build()]))
+        for year in (2027, 2029, 2030):
+            self.assertIsNone(import_error([build(year)]))
 
-    def test_every_year_falls_in_exactly_one_folder(self):
-        ranges = {
-            (source["filters"]["releaseDateGte"], source["filters"]["releaseDateLte"])
-            for folder in build()["folders"]
-            for source in folder["sources"]
-        }
-        self.assertEqual(len(ranges), 7)
-        for year in range(1960, 2030):
-            for day in (f"{year}-01-01", f"{year}-12-31"):
-                self.assertEqual(sum(start <= day <= end for start, end in ranges), 1, day)
-
-    def test_rows_use_the_range_of_their_own_folder(self):
+    def test_rows_use_the_dates_of_their_own_folder(self):
         for folder in build()["folders"]:
-            start = int(folder["title"][:4])
+            first = int(folder["title"][:4])
+            last = first + 9 if folder["title"].endswith("s") else first
             for source in folder["sources"]:
-                self.assertEqual(source["filters"]["releaseDateGte"], f"{start}-01-01")
-                self.assertEqual(source["filters"]["releaseDateLte"], f"{start + 9}-12-31")
+                self.assertEqual(source["filters"]["releaseDateGte"], f"{first}-01-01")
+                self.assertEqual(source["filters"]["releaseDateLte"], f"{last}-12-31")
 
     def test_has_the_requested_rows_and_opens_as_rows(self):
         collection = build()
@@ -105,7 +109,7 @@ class FolderTest(unittest.TestCase):
     def test_tile_settings_that_show_the_glass(self):
         for folder in build()["folders"]:
             self.assertEqual(folder["presentationStyle"], "STUDIO_FRANCHISE")
-            self.assertEqual(folder["tileShape"], "LANDSCAPE")
+            self.assertEqual(folder["tileShape"], "SQUARE")
             self.assertEqual(folder["coverImageUrl"], f"{BASE_URL}/images/{folder['title']}.png")
 
     def test_backdrop_is_only_set_when_there_is_one(self):
@@ -115,8 +119,12 @@ class FolderTest(unittest.TestCase):
         self.assertEqual(folders["1990s"]["heroBackdropUrl"], "https://image.example/a.jpg")
         self.assertNotIn("heroBackdropUrl", folders["1980s"])
 
-    def test_vote_floor_by_age(self):
-        self.assertEqual([vote_floor(300, decade) for decade in (1960, 1970, 1980, 2020)], [100, 100, 300, 300])
+    def test_vote_floor(self):
+        floors = [
+            vote_floor(1000, period, 2027)
+            for period in (Period(1970, 1979), Period(1980, 1989), Period(2026, 2026), Period(2027, 2027))
+        ]
+        self.assertEqual(floors, [333, 1000, 250, 50])
 
 
 class MergeTest(unittest.TestCase):
@@ -124,7 +132,7 @@ class MergeTest(unittest.TestCase):
         self.assertIsNone(merge([], build()))
         self.assertIsNone(merge([{"id": "other", "folders": []}], build()))
 
-    def test_keeps_everything_set_in_the_app_and_drops_the_old_year_folders(self):
+    def test_keeps_everything_set_in_the_app_and_drops_folders_no_longer_used(self):
         other = {
             "id": "other",
             "title": "Other",
@@ -137,7 +145,7 @@ class MergeTest(unittest.TestCase):
             "title": "Renamed",
             "pinToTop": True,
             "futureField": 2,
-            "folders": [{"id": "release-year-2026"}, {"id": "release-decade-2020"}, extra],
+            "folders": [{"id": "release-year-1999"}, {"id": "release-decade-2020"}, extra],
         }
         last = {"id": "last", "title": "Last", "folders": []}
         merged = merge([other, mine, last], build(2030))
@@ -162,6 +170,13 @@ class PublishedFileTest(unittest.TestCase):
             for field in ("coverImageUrl", "titleLogoUrl"):
                 path = ROOT / "images" / folder[field].split("/images/")[1]
                 self.assertTrue(path.is_file(), path)
+
+    def test_every_stored_backdrop_is_used(self):
+        stored = json.loads((ROOT / "backdrops.json").read_text(encoding="utf-8"))
+        folders = {folder["title"]: folder for folder in self.collections[0]["folders"]}
+        for title, entry in stored.items():
+            self.assertTrue(entry["url"].startswith("https://"), title)
+            self.assertEqual(folders[title]["heroBackdropUrl"], entry["url"])
 
 
 if __name__ == "__main__":

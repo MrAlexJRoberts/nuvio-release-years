@@ -9,9 +9,9 @@ from pathlib import Path
 from typing import Any
 
 from .artwork import render_wordmark
-from .collection import build_collection, decades, label
+from .collection import build_collection, periods
 from .nuvio import API_URL, PUBLISHABLE_KEY, NuvioAccount, NuvioError, update_account
-from .tmdb import Tmdb, add_missing_backdrops
+from .tmdb import Tmdb, update_backdrops
 from .web import WebError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,25 +45,26 @@ def draw_wordmarks(root: Path, labels: list[str], redraw: bool) -> int:
     return drawn
 
 
+def find_backdrops(root: Path, current_year: int) -> None:
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    if not key:
+        print("TMDB_API_KEY is not set, so no film backdrops were looked up.")
+        return
+    stored = read_json(root / BACKDROPS_FILE, default={})
+    wanted = periods(read_json(root / "config.json")["first_decade"], current_year)
+    found = update_backdrops(Tmdb(key), stored, wanted, current_year)
+    write_json(root / BACKDROPS_FILE, found)
+    for text, entry in found.items():
+        print(f"{text}: {entry['film']}{'' if entry == stored.get(text) else ' (new)'}")
+
+
 def build(root: Path, current_year: int, redraw: bool = False) -> None:
     config = read_json(root / "config.json")
-    wanted = decades(config["first_decade"], current_year)
-    labels = [label(decade) for decade in wanted]
+    labels = [period.label for period in periods(config["first_decade"], current_year)]
     drawn = draw_wordmarks(root, labels, redraw)
-
-    backdrops = read_json(root / BACKDROPS_FILE, default={})
-    key = os.environ.get("TMDB_API_KEY", "").strip()
-    if key:
-        try:
-            backdrops = add_missing_backdrops(Tmdb(key), backdrops, wanted)
-            write_json(root / BACKDROPS_FILE, backdrops)
-        except WebError as error:
-            # The collection works without backdrops, so carry on with what is stored.
-            print(f"::warning::Film backdrops were not added: {error}")
-
-    urls = {text: entry["url"] for text, entry in backdrops.items()}
-    write_json(root / COLLECTION_FILE, [build_collection(config, current_year, image_base_url(config), urls)])
-    print(f"{len(labels)} decades, {labels[0]} to {labels[-1]}. Images drawn: {drawn}.")
+    backdrops = {text: entry["url"] for text, entry in read_json(root / BACKDROPS_FILE, default={}).items()}
+    write_json(root / COLLECTION_FILE, [build_collection(config, current_year, image_base_url(config), backdrops)])
+    print(f"{len(labels)} folders, {labels[0]} to {labels[-1]}. Images drawn: {drawn}.")
 
 
 def sync(root: Path, dry_run: bool) -> None:
@@ -82,16 +83,20 @@ def sync(root: Path, dry_run: bool) -> None:
 def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="release_years")
     commands = parser.add_subparsers(dest="command", required=True)
+    backdrops_parser = commands.add_parser("backdrops", help="find film backdrops on TMDB")
     build_parser = commands.add_parser("build", help="draw missing images and write the collection")
-    build_parser.add_argument(
-        "--year", type=int, default=datetime.now(timezone.utc).year, help="build as if in this year"
-    )
+    for dated_parser in (backdrops_parser, build_parser):
+        dated_parser.add_argument(
+            "--year", type=int, default=datetime.now(timezone.utc).year, help="run as if in this year"
+        )
     build_parser.add_argument("--redraw", action="store_true", help="draw every image again")
     sync_parser = commands.add_parser("sync", help="update the collection in a Nuvio account")
     sync_parser.add_argument("--dry-run", action="store_true", help="report what would change without saving it")
     options = parser.parse_args(arguments)
     try:
-        if options.command == "build":
+        if options.command == "backdrops":
+            find_backdrops(ROOT, options.year)
+        elif options.command == "build":
             build(ROOT, options.year, options.redraw)
         else:
             sync(ROOT, options.dry_run)
