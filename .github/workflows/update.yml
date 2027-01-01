@@ -1,0 +1,61 @@
+name: Update collection
+
+on:
+  schedule:
+    # A new decade is only due on 1 January 2030, but GitHub disables schedules in public repositories after 60 days
+    # without activity. Running monthly lets the last step enable the workflow again before that.
+    - cron: "17 0 1 * *"
+  push:
+    branches: [main]
+    paths: [config.json, backdrops.json]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-collection
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+
+      - name: Build
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python -m release_years build
+
+      - name: Commit
+        run: |
+          git add images nuvio-collections.json
+          if [ -f backdrops.json ]; then git add backdrops.json; fi
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update collection for $(date -u +'%B %Y')"
+          git push
+
+      - name: Update Nuvio account
+        env:
+          NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+          NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+          NUVIO_PROFILES: ${{ vars.NUVIO_PROFILES }}
+        run: python -m release_years sync
+
+      - name: Keep the schedule enabled
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"

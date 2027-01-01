@@ -1,0 +1,936 @@
+[
+  {
+    "id": "release-years",
+    "title": "Release Years",
+    "pinToTop": false,
+    "focusGlowEnabled": true,
+    "viewMode": "ROWS",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "release-decade-2020",
+        "title": "2020s",
+        "coverImageUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/2020s.png",
+        "titleLogoUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/2020s.png",
+        "focusGifEnabled": false,
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "presentationStyle": "STUDIO_FRANCHISE",
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Series",
+            "mediaType": "tv",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Movies",
+            "mediaType": "movie",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Series",
+            "mediaType": "tv",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31",
+              "withoutGenres": "99|10770",
+              "voteCountGte": 1000
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Series",
+            "mediaType": "tv",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31",
+              "withoutGenres": "10763|10766|10767",
+              "voteCountGte": 300
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Action & Adventure Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31",
+              "withGenres": "28|12"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Comedy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31",
+              "withGenres": "35"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Horror Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31",
+              "withGenres": "27"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Sci-Fi & Fantasy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2020-01-01",
+              "releaseDateLte": "2029-12-31",
+              "withGenres": "878|14"
+            }
+          }
+        ]
+      },
+      {
+        "id": "release-decade-2010",
+        "title": "2010s",
+        "coverImageUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/2010s.png",
+        "titleLogoUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/2010s.png",
+        "focusGifEnabled": false,
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "presentationStyle": "STUDIO_FRANCHISE",
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Series",
+            "mediaType": "tv",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Movies",
+            "mediaType": "movie",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Series",
+            "mediaType": "tv",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31",
+              "withoutGenres": "99|10770",
+              "voteCountGte": 1000
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Series",
+            "mediaType": "tv",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31",
+              "withoutGenres": "10763|10766|10767",
+              "voteCountGte": 300
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Action & Adventure Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31",
+              "withGenres": "28|12"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Comedy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31",
+              "withGenres": "35"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Horror Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31",
+              "withGenres": "27"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Sci-Fi & Fantasy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2010-01-01",
+              "releaseDateLte": "2019-12-31",
+              "withGenres": "878|14"
+            }
+          }
+        ]
+      },
+      {
+        "id": "release-decade-2000",
+        "title": "2000s",
+        "coverImageUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/2000s.png",
+        "titleLogoUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/2000s.png",
+        "focusGifEnabled": false,
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "presentationStyle": "STUDIO_FRANCHISE",
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Series",
+            "mediaType": "tv",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Movies",
+            "mediaType": "movie",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Series",
+            "mediaType": "tv",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31",
+              "withoutGenres": "99|10770",
+              "voteCountGte": 1000
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Series",
+            "mediaType": "tv",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31",
+              "withoutGenres": "10763|10766|10767",
+              "voteCountGte": 300
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Action & Adventure Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31",
+              "withGenres": "28|12"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Comedy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31",
+              "withGenres": "35"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Horror Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31",
+              "withGenres": "27"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Sci-Fi & Fantasy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "2000-01-01",
+              "releaseDateLte": "2009-12-31",
+              "withGenres": "878|14"
+            }
+          }
+        ]
+      },
+      {
+        "id": "release-decade-1990",
+        "title": "1990s",
+        "coverImageUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/1990s.png",
+        "titleLogoUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/1990s.png",
+        "focusGifEnabled": false,
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "presentationStyle": "STUDIO_FRANCHISE",
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Series",
+            "mediaType": "tv",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Movies",
+            "mediaType": "movie",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Series",
+            "mediaType": "tv",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31",
+              "withoutGenres": "99|10770",
+              "voteCountGte": 1000
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Series",
+            "mediaType": "tv",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31",
+              "withoutGenres": "10763|10766|10767",
+              "voteCountGte": 300
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Action & Adventure Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31",
+              "withGenres": "28|12"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Comedy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31",
+              "withGenres": "35"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Horror Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31",
+              "withGenres": "27"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Sci-Fi & Fantasy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1990-01-01",
+              "releaseDateLte": "1999-12-31",
+              "withGenres": "878|14"
+            }
+          }
+        ]
+      },
+      {
+        "id": "release-decade-1980",
+        "title": "1980s",
+        "coverImageUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/1980s.png",
+        "titleLogoUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/1980s.png",
+        "focusGifEnabled": false,
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "presentationStyle": "STUDIO_FRANCHISE",
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Series",
+            "mediaType": "tv",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Movies",
+            "mediaType": "movie",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Series",
+            "mediaType": "tv",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31",
+              "withoutGenres": "99|10770",
+              "voteCountGte": 1000
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Series",
+            "mediaType": "tv",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31",
+              "withoutGenres": "10763|10766|10767",
+              "voteCountGte": 300
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Action & Adventure Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31",
+              "withGenres": "28|12"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Comedy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31",
+              "withGenres": "35"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Horror Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31",
+              "withGenres": "27"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Sci-Fi & Fantasy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1980-01-01",
+              "releaseDateLte": "1989-12-31",
+              "withGenres": "878|14"
+            }
+          }
+        ]
+      },
+      {
+        "id": "release-decade-1970",
+        "title": "1970s",
+        "coverImageUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/1970s.png",
+        "titleLogoUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/1970s.png",
+        "focusGifEnabled": false,
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "presentationStyle": "STUDIO_FRANCHISE",
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Series",
+            "mediaType": "tv",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Movies",
+            "mediaType": "movie",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Series",
+            "mediaType": "tv",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31",
+              "withoutGenres": "99|10770",
+              "voteCountGte": 333
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Series",
+            "mediaType": "tv",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31",
+              "withoutGenres": "10763|10766|10767",
+              "voteCountGte": 100
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Action & Adventure Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31",
+              "withGenres": "28|12"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Comedy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31",
+              "withGenres": "35"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Horror Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31",
+              "withGenres": "27"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Sci-Fi & Fantasy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1970-01-01",
+              "releaseDateLte": "1979-12-31",
+              "withGenres": "878|14"
+            }
+          }
+        ]
+      },
+      {
+        "id": "release-decade-1960",
+        "title": "1960s",
+        "coverImageUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/1960s.png",
+        "titleLogoUrl": "https://raw.githubusercontent.com/MrAlexJRoberts/nuvio-release-years/main/images/1960s.png",
+        "focusGifEnabled": false,
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "presentationStyle": "STUDIO_FRANCHISE",
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Series",
+            "mediaType": "tv",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Movies",
+            "mediaType": "movie",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Trending Series",
+            "mediaType": "tv",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31",
+              "withoutGenres": "10763|10766|10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31",
+              "withoutGenres": "99|10770",
+              "voteCountGte": 333
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Top Rated Series",
+            "mediaType": "tv",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31",
+              "withoutGenres": "10763|10766|10767",
+              "voteCountGte": 100
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Action & Adventure Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31",
+              "withGenres": "28|12"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Comedy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31",
+              "withGenres": "35"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Horror Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31",
+              "withGenres": "27"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Sci-Fi & Fantasy Movies",
+            "mediaType": "movie",
+            "sortBy": "vote_count.desc",
+            "filters": {
+              "releaseDateGte": "1960-01-01",
+              "releaseDateLte": "1969-12-31",
+              "withGenres": "878|14"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

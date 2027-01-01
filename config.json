@@ -1,0 +1,26 @@
+{
+  "repository": "MrAlexJRoberts/nuvio-release-years",
+  "branch": "main",
+  "first_decade": 1960,
+  "newest_first": true,
+  "collection": {
+    "id": "release-years",
+    "title": "Release Years",
+    "pinToTop": false,
+    "focusGlowEnabled": true,
+    "viewMode": "ROWS",
+    "showAllTab": false
+  },
+  "rows": [
+    {"title": "Popular Movies", "media": "movie", "sort": "vote_count.desc"},
+    {"title": "Popular Series", "media": "tv", "sort": "vote_count.desc", "without_genres": "10763|10766|10767"},
+    {"title": "Trending Movies", "media": "movie", "sort": "popularity.desc"},
+    {"title": "Trending Series", "media": "tv", "sort": "popularity.desc", "without_genres": "10763|10766|10767"},
+    {"title": "Top Rated Movies", "media": "movie", "sort": "vote_average.desc", "min_votes": 1000, "without_genres": "99|10770"},
+    {"title": "Top Rated Series", "media": "tv", "sort": "vote_average.desc", "min_votes": 300, "without_genres": "10763|10766|10767"},
+    {"title": "Action & Adventure Movies", "media": "movie", "sort": "vote_count.desc", "with_genres": "28|12"},
+    {"title": "Comedy Movies", "media": "movie", "sort": "vote_count.desc", "with_genres": "35"},
+    {"title": "Horror Movies", "media": "movie", "sort": "vote_count.desc", "with_genres": "27"},
+    {"title": "Sci-Fi & Fantasy Movies", "media": "movie", "sort": "vote_count.desc", "with_genres": "878|14"}
+  ]
+}
